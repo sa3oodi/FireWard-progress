@@ -11,21 +11,24 @@ This repository contains **only** the public progress page. It is not the game, 
 ## What's on the page
 
 1. **Hero**: name, subtitle, one-line description, and a stage badge.
-2. **Development Status**: a progress bar with a percentage, then each area with a small status indicator.
+2. **Overall Development Progress**: one owner-set percentage for the whole game.
 3. **Current Focus**: one sentence.
-4. **Next**: one sentence.
-5. **Last updated**: the date of the last content change.
+4. **Development Status**: what exists now and what is actively being worked on.
+5. **Next Milestones**: a short list of goals (not promises).
+6. **Roadmap**: six phases with a status each; tap a phase to see what it includes.
+7. **Last updated**: the date of the last content change.
 
-That's all, on purpose. A visitor should understand where FireWard stands in a few seconds.
+A visitor should understand where FireWard stands in a few seconds.
 
 ## Updating the page (the only file you need)
 
 All content lives in **[`src/data/project.ts`](src/data/project.ts)**. Edit it, commit, and push to `main`: the site rebuilds and redeploys automatically in about a minute.
 
-- **A status:** change an item's `status` in `statusList`. Allowed values: `"complete"`, `"prototype-complete"`, `"in-progress"`, `"planned"`.
-- **Add or rename an area:** add or edit an `{ area, status }` entry in `statusList`.
-- **Progress bar:** by default `progress.percent` is `null` and the percentage is calculated from `statusList` (areas that are complete or prototype-complete, out of all areas). Set it to a number from 0 to 100 to show your own figure instead, and adjust `progress.label` so it says what the number measures.
-- **Current focus / next step:** edit `currentFocus` or `nextStep` (keep each to one sentence).
+- **Overall progress:** edit `overallProgress.percent`. It is the owner's estimate across the whole game lifecycle, never calculated from tasks. Raise it only for meaningful milestones; prototypes aren't finished systems; don't count work twice; keep the big unstarted areas (content, polish, release) in mind.
+- **Statuses:** allowed values are `"completed"`, `"in-progress"`, `"planned"`.
+- **Development status:** edit `statusList`. Each entry is `{ area, status }` plus an optional `label` (e.g. `"Prototype implemented"`) and an optional one-line `summary`.
+- **Current focus / next milestones:** edit `currentFocus` (one sentence) or the `nextMilestones` list.
+- **Roadmap:** edit `roadmap`. Each phase has a `title`, a `status`, an optional `note`, and a list of `items`, each with its own `status`. No dates, no per-phase percentages.
 - **Stage badge or description:** edit `project.stage` or `project.description`.
 - **Always:** set `LAST_UPDATED` (format `YYYY-MM-DD`) to the day you made the change.
 
