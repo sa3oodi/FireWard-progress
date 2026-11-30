@@ -11,7 +11,7 @@ This repository contains **only** the public progress page. It is not the game, 
 ## What's on the page
 
 1. **Hero**: name, subtitle, one-line description, and a stage badge.
-2. **Development Status**: each area with a small status indicator.
+2. **Development Status**: a progress bar with a percentage, then each area with a small status indicator.
 3. **Current Focus**: one sentence.
 4. **Next**: one sentence.
 5. **Last updated**: the date of the last content change.
@@ -24,6 +24,7 @@ All content lives in **[`src/data/project.ts`](src/data/project.ts)**. Edit it, 
 
 - **A status:** change an item's `status` in `statusList`. Allowed values: `"complete"`, `"prototype-complete"`, `"in-progress"`, `"planned"`.
 - **Add or rename an area:** add or edit an `{ area, status }` entry in `statusList`.
+- **Progress bar:** by default `progress.percent` is `null` and the percentage is calculated from `statusList` (areas that are complete or prototype-complete, out of all areas). Set it to a number from 0 to 100 to show your own figure instead, and adjust `progress.label` so it says what the number measures.
 - **Current focus / next step:** edit `currentFocus` or `nextStep` (keep each to one sentence).
 - **Stage badge or description:** edit `project.stage` or `project.description`.
 - **Always:** set `LAST_UPDATED` (format `YYYY-MM-DD`) to the day you made the change.

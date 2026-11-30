@@ -1,8 +1,42 @@
-import { STATUS_LABEL, statusList, type Status } from "../data/project";
+import { STATUS_LABEL, progress, statusList, type Status } from "../data/project";
+
+const isDone = (status: Status) => status === "complete" || status === "prototype-complete";
+
+function ProgressBar() {
+  const done = statusList.filter((item) => isDone(item.status)).length;
+  const total = statusList.length;
+  const calculated = progress.percent === null;
+  const raw = calculated ? (total ? (done / total) * 100 : 0) : (progress.percent as number);
+  const percent = Math.round(Math.min(100, Math.max(0, raw)));
+
+  return (
+    <div className="progress">
+      <div className="progress__head">
+        <span id="progress-label" className="progress__label">{progress.label}</span>
+        <span className="progress__value">{percent}%</span>
+      </div>
+      <div
+        className="progress__track"
+        role="progressbar"
+        aria-labelledby="progress-label"
+        aria-valuenow={percent}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      >
+        <div className="progress__fill" style={{ width: `${percent}%` }} />
+      </div>
+      {calculated && (
+        <p className="progress__caption">
+          {done} of {total} areas complete
+        </p>
+      )}
+    </div>
+  );
+}
 
 /** Small glyph: filled check = complete, half-filled = in progress, empty ring = planned. */
 function StatusIcon({ status }: { status: Status }) {
-  const done = status === "complete" || status === "prototype-complete";
+  const done = isDone(status);
   return (
     <svg className="status__icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
       {done ? (
@@ -26,6 +60,7 @@ export default function StatusList() {
   return (
     <section className="panel" aria-labelledby="status-title">
       <h2 id="status-title" className="label">Development Status</h2>
+      <ProgressBar />
       <dl className="status-list">
         {statusList.map((item) => (
           <div className="status-row" key={item.area}>

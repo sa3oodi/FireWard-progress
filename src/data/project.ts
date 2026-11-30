@@ -47,6 +47,17 @@ export const statusList: StatusItem[] = [
   { area: "Multiplayer Validation", status: "in-progress" },
 ];
 
+/**
+ * Progress bar shown above the status list.
+ *  - percent: null  -> calculated from statusList (share of areas that are complete or prototype-complete).
+ *  - percent: 0-100 -> your own number; the "x of y areas" caption is then hidden.
+ * Keep the label honest about what the number measures.
+ */
+export const progress: { label: string; percent: number | null } = {
+  label: "Prototype progress",
+  percent: null,
+};
+
 /* ------------------------------------------------------------------------------------------------
  * Focus and next step (one sentence each)
  * ---------------------------------------------------------------------------------------------- */

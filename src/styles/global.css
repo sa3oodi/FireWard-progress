@@ -130,10 +130,56 @@ dd {
   text-transform: uppercase;
 }
 
+/* ---- Progress bar ---- */
+
+.progress {
+  margin-top: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.progress__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.progress__label {
+  font-weight: 500;
+}
+
+.progress__value {
+  color: var(--accent);
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress__track {
+  margin-top: 8px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--card);
+  overflow: hidden;
+}
+
+.progress__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.progress__caption {
+  margin-top: 6px;
+  color: var(--text-2);
+  font-size: 0.8rem;
+}
+
 /* ---- Status list ---- */
 
 .status-list {
-  margin-top: 8px;
+  margin-top: 2px;
 }
 
 .status-row {
